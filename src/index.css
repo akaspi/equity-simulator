@@ -1,0 +1,76 @@
+@import 'tailwindcss';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+}
+
+/* Tailwind v4 no longer gives buttons a pointer cursor; restore it for
+   everything clickable, and show "not-allowed" on disabled controls. */
+@layer base {
+  button:not(:disabled),
+  [role='button']:not([aria-disabled='true']),
+  [role='menuitem'],
+  a[href],
+  label[for],
+  select,
+  summary,
+  input[type='range'],
+  input[type='checkbox'],
+  input[type='radio'] {
+    cursor: pointer;
+  }
+  button:disabled {
+    cursor: not-allowed;
+  }
+}
+
+html {
+  -webkit-font-smoothing: antialiased;
+  color-scheme: light;
+}
+html.dark {
+  color-scheme: dark;
+}
+
+/* Range slider with a filled track (uses --pct set inline). */
+.range {
+  appearance: none;
+  height: 6px;
+  border-radius: 9999px;
+  background: linear-gradient(to right, var(--color-emerald-500) var(--pct, 0%), var(--color-slate-200) var(--pct, 0%));
+  cursor: pointer;
+}
+.dark .range {
+  background: linear-gradient(to right, var(--color-emerald-400) var(--pct, 0%), var(--color-slate-700) var(--pct, 0%));
+}
+.range::-webkit-slider-thumb {
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 9999px;
+  background: white;
+  border: 2px solid var(--color-emerald-500);
+  box-shadow: 0 1px 3px rgb(0 0 0 / 0.2);
+  transition: transform 0.15s;
+}
+.range::-webkit-slider-thumb:hover {
+  transform: scale(1.12);
+}
+.range::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border-radius: 9999px;
+  background: white;
+  border: 2px solid var(--color-emerald-500);
+}
+.range:focus-visible {
+  outline: 2px solid var(--color-emerald-500);
+  outline-offset: 4px;
+}
+
+/* Recharts focus outline */
+.recharts-wrapper *:focus {
+  outline: none;
+}
